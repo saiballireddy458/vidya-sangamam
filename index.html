@@ -3,119 +3,212 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mid 1 Results</title>
+<title>Vidya Sangamam</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#dbeafe,#eef2ff);margin:0;padding:20px;min-height:100vh}
-.box{max-width:540px;margin:35px auto;background:#fff;padding:28px;border-radius:18px;box-shadow:0 10px 35px rgba(0,0,0,.16)}
-h1{text-align:center;color:#1e3a8a;margin:0 0 8px;font-size:28px}
-.sub{text-align:center;color:#64748b;margin:0 0 22px}
+body{font-family:Arial,sans-serif;margin:0;background:#f1f5f9;color:#1e293b}
+.nav{background:#1d4ed8;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.nav b{font-size:22px}
+.nav a{color:#fff;text-decoration:none;margin-left:16px;font-size:15px}
+.hero{background:linear-gradient(135deg,#1d4ed8,#16a34a);color:#fff;text-align:center;padding:55px 20px}
+.hero h1{font-size:42px;margin:0 0 10px}
+.hero p{font-size:18px;margin:6px 0}
+.wrap{max-width:900px;margin:auto;padding:20px}
+.card{background:#fff;padding:25px;border-radius:18px;box-shadow:0 6px 25px rgba(0,0,0,.1);margin:22px 0}
+.card h2{color:#1e3a8a;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+.box{background:#eff6ff;padding:22px 15px;border-radius:15px;text-align:center}
+.box .icon{font-size:38px}
+.box b{display:block;font-size:18px;margin:10px 0 6px}
+.box p{color:#64748b;margin:0 0 14px}
+.btn{display:inline-block;background:#2563eb;color:#fff;border:0;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:bold;cursor:pointer}
+.btn.green{background:#16a34a}
 input{width:100%;padding:15px;font-size:18px;border:2px solid #cbd5e1;border-radius:12px;text-align:center;outline:none}
 input:focus{border-color:#2563eb}
-button{width:100%;padding:15px;margin-top:12px;background:#2563eb;color:#fff;border:0;border-radius:12px;font-size:17px;font-weight:bold;cursor:pointer}
-button:hover{background:#1d4ed8}
-#msg{text-align:center;margin-top:16px;font-weight:bold;color:#334155}
-table{width:100%;border-collapse:collapse;margin-top:18px;overflow:hidden}
+.searchBtn{width:100%;padding:15px;margin-top:12px;background:#2563eb;color:#fff;border:0;border-radius:12px;font-size:17px;font-weight:bold;cursor:pointer}
+#msg{text-align:center;margin-top:16px;font-weight:bold}
+table{width:100%;border-collapse:collapse;margin-top:18px}
 td,th{border:1px solid #e2e8f0;padding:11px;text-align:left}
 th{background:#eff6ff;width:42%}
 .pass{color:#16a34a;font-weight:bold;float:right}
 .fail{color:#dc2626;font-weight:bold;float:right}
-.total{background:#fef9c3;font-size:17px}
+.total{background:#fef9c3}
+.subject{display:flex;justify-content:space-between;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;padding:14px;border-radius:12px;margin:10px 0}
+.subject a{color:#2563eb;font-weight:bold;text-decoration:none}
+.soon{color:#94a3b8;font-size:14px}
+.footer{background:#1e293b;color:#fff;text-align:center;padding:25px 15px;margin-top:30px}
+@media(max-width:600px){
+.nav a{display:none}
+.hero h1{font-size:34px}
+}
 </style>
 </head>
 <body>
 
-<div class="box">
-  <h1>Mid 1 Results</h1>
-  <p class="sub">Enter your Student ID to check your result</p>
+<div class="nav">
+  <b>🎓 Vidya Sangamam</b>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#results">Results</a>
+    <a href="#notes">Notes</a>
+    <a href="#papers">Papers</a>
+  </div>
+</div>
 
-  <input id="sid" type="text" inputmode="numeric" placeholder="Example: 2603000066">
-  <button onclick="searchResult()">Check Result</button>
+<div class="hero" id="home">
+  <h1>Vidya Sangamam</h1>
+  <p><b>Anni Okka Chota</b></p>
+  <p>Marks, Easy Notes, Previous Papers and Mentors</p>
+  <p>Learn Easy. Practice More. Pass Easily.</p>
+</div>
 
-  <div id="msg">Loading data...</div>
-  <div id="result"></div>
+<div class="wrap">
+
+  <div class="grid">
+    <div class="box">
+      <div class="icon">📊</div>
+      <b>Mid 1 Results</b>
+      <p>Student ID tho result chusuko</p>
+      <a class="btn" href="#results">Check Result</a>
+    </div>
+
+    <div class="box">
+      <div class="icon">📚</div>
+      <b>Easy Notes</b>
+      <p>Simple language lo subject notes</p>
+      <a class="btn green" href="#notes">Open Notes</a>
+    </div>
+
+    <div class="box">
+      <div class="icon">📄</div>
+      <b>Previous Papers</b>
+      <p>Old question papers practice chey</p>
+      <a class="btn" href="#papers">Open Papers</a>
+    </div>
+
+    <div class="box">
+      <div class="icon">🤝</div>
+      <b>Peer Mentor</b>
+      <p>Topper students help teesuko</p>
+      <a class="btn green" href="#mentor">Get Help</a>
+    </div>
+  </div>
+
+  <div class="card" id="results">
+    <h2>📊 Mid 1 Results</h2>
+    <p>Enter your Student ID</p>
+    <input id="sid" inputmode="numeric" placeholder="Example: 2603000066">
+    <button class="searchBtn" onclick="searchResult()">Check Result</button>
+    <div id="msg">Loading data...</div>
+    <div id="result"></div>
+  </div>
+
+  <div class="card" id="notes">
+    <h2>📚 Easy Notes</h2>
+    <div class="subject"><span>English Notes</span><span class="soon">Coming Soon</span></div>
+    <div class="subject"><span>AI Notes</span><span class="soon">Coming Soon</span></div>
+    <div class="subject"><span>CFOT Notes</span><span class="soon">Coming Soon</span></div>
+    <div class="subject"><span>C Language Notes</span><span class="soon">Coming Soon</span></div>
+    <div class="subject"><span>Telugu Notes</span><span class="soon">Coming Soon</span></div>
+  </div>
+
+  <div class="card" id="papers">
+    <h2>📄 Previous Question Papers</h2>
+    <div class="subject"><span>English Previous Paper</span><span class="soon">Coming Soon</span></div>
+    <div class="subject"><span>AI Previous Paper</span><span class="soon">Coming Soon</span></div>
+    <div class="subject"><span>CFOT Previous Paper</span><span class="soon">Coming Soon</span></div>
+    <div class="subject"><span>C Language Previous Paper</span><span class="soon">Coming Soon</span></div>
+    <div class="subject"><span>Telugu Previous Paper</span><span class="soon">Coming Soon</span></div>
+
+    <h2 style="margin-top:30px">🔁 Repeated Questions</h2>
+    <p>Important and repeated questions ikkada pedatham.</p>
+    <span class="soon">Coming Soon</span>
+  </div>
+
+  <div class="card" id="mentor">
+    <h2>🤝 Peer Mentor Help</h2>
+    <p>Subject ardham kakapothe, fail ayina subject lo help kavali ante mentor ni adugu.</p>
+    <p><b>Mentor details Coming Soon</b></p>
+  </div>
+
+</div>
+
+<div class="footer">
+  <b>🎓 Vidya Sangamam</b><br>
+  Anni Okka Chota - Learn Easy, Pass Easily<br>
+  Made for Students, by Students
 </div>
 
 <script>
 const SHEET_ID = "1CsiLfQkqPng3pDicNrj2WjNJy7Cjutb-Os7n4sZnEZk";
 const SHEET_URL = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv";
-
 let students = [];
 
 fetch(SHEET_URL)
-  .then(response => response.text())
-  .then(text => {
-    students = parseCSV(text);
-    document.getElementById("msg").innerText = "Data loaded. Enter your Student ID.";
-  })
-  .catch(() => {
-    document.getElementById("msg").innerText = "Data load avvaledu. Sheet sharing check chey.";
-  });
+.then(r => r.text())
+.then(text => {
+  students = parseCSV(text);
+  document.getElementById("msg").innerText = "Data loaded. Enter your Student ID.";
+})
+.catch(() => {
+  document.getElementById("msg").innerText = "Data load avvaledu. Sheet sharing check chey.";
+});
 
-function parseCSV(text) {
+function parseCSV(text){
   return text.trim().split("\n").map(line => {
-    let values = [], current = "", insideQuotes = false;
-
-    for (let char of line) {
-      if (char === '"') {
-        insideQuotes = !insideQuotes;
-      } else if (char === "," && !insideQuotes) {
-        values.push(current);
-        current = "";
-      } else {
-        current += char;
-      }
+    let values=[], current="", quotes=false;
+    for(let char of line){
+      if(char === '"') quotes = !quotes;
+      else if(char === "," && !quotes){ values.push(current); current=""; }
+      else current += char;
     }
-
     values.push(current);
-    return values.map(value => value.trim().replace(/^"|"$/g, ""));
+    return values.map(v => v.trim().replace(/^"|"$/g,""));
   });
 }
 
-function getStatus(mark) {
+function status(mark){
   return Number(mark) >= 18
     ? '<span class="pass">PASS</span>'
     : '<span class="fail">FAIL</span>';
 }
 
-function searchResult() {
+function searchResult(){
   const id = document.getElementById("sid").value.trim();
-  const student = students.find(row => row[0] === id);
+  const s = students.find(row => row[0] === id);
   const msg = document.getElementById("msg");
   const result = document.getElementById("result");
 
-  if (!id) {
+  if(!id){
     msg.innerText = "Student ID enter chey.";
     result.innerHTML = "";
     return;
   }
 
-  if (!student) {
+  if(!s){
     msg.innerText = "Student ID dorakaledu. Correct ga enter chey.";
     result.innerHTML = "";
     return;
   }
 
   msg.innerText = "";
-
   result.innerHTML = `
-    <table>
-      <tr><th>Name</th><td>${student[1]}</td></tr>
-      <tr><th>Student ID</th><td>${student[0]}</td></tr>
-      <tr><th>Class</th><td>${student[2]}</td></tr>
-      <tr><th>English</th><td>${student[3]}/50 ${getStatus(student[3])}</td></tr>
-      <tr><th>AI</th><td>${student[4]}/50 ${getStatus(student[4])}</td></tr>
-      <tr><th>CFOT</th><td>${student[5]}/50 ${getStatus(student[5])}</td></tr>
-      <tr><th>C-LAN</th><td>${student[6]}/50 ${getStatus(student[6])}</td></tr>
-      <tr><th>Telugu</th><td>${student[7]}/50 ${getStatus(student[7])}</td></tr>
-      <tr class="total"><th>Total</th><td><b>${student[8]}/250</b></td></tr>
-      <tr class="total"><th>Percentage</th><td><b>${student[9]}%</b></td></tr>
-    </table>
-  `;
+  <table>
+    <tr><th>Name</th><td>${s[1]}</td></tr>
+    <tr><th>Student ID</th><td>${s[0]}</td></tr>
+    <tr><th>Class</th><td>${s[2]}</td></tr>
+    <tr><th>English</th><td>${s[3]}/50 ${status(s[3])}</td></tr>
+    <tr><th>AI</th><td>${s[4]}/50 ${status(s[4])}</td></tr>
+    <tr><th>CFOT</th><td>${s[5]}/50 ${status(s[5])}</td></tr>
+    <tr><th>C-LAN</th><td>${s[6]}/50 ${status(s[6])}</td></tr>
+    <tr><th>Telugu</th><td>${s[7]}/50 ${status(s[7])}</td></tr>
+    <tr class="total"><th>Total</th><td><b>${s[8]}/250</b></td></tr>
+    <tr class="total"><th>Percentage</th><td><b>${s[9]}%</b></td></tr>
+  </table>`;
 }
 
-document.getElementById("sid").addEventListener("keydown", function(event) {
-  if (event.key === "Enter") searchResult();
+document.getElementById("sid").addEventListener("keydown", e => {
+  if(e.key === "Enter") searchResult();
 });
 </script>
 
