@@ -15,8 +15,9 @@ input{width:100%;padding:15px;margin:8px 0 4px;border:2px solid #e2e8f0;backgrou
 .sub{letter-spacing:2px;font-size:10px;opacity:.9;margin:5px}
 .hero h1{font-size:28px;margin:12px 0 6px}
 .quote{font-style:italic;color:#475569;text-align:center;font-size:15px;line-height:1.5;margin:18px 10px}
-#portal{display:none;max-width:480px;margin:auto;padding:18px 16px 90px}
+#portal,#profilePage{display:none;max-width:480px;margin:auto;padding:18px 16px 90px}
 .top{display:flex;justify-content:space-between;align-items:center}
+.profileIcon{font-size:32px;cursor:pointer}
 .big{font-size:38px;font-weight:bold}
 .badge{float:right;padding:5px 10px;border-radius:20px;background:#ffedd5;font-size:13px}
 .bar{height:8px;background:#e2e8f0;border-radius:10px;margin:12px 0}
@@ -39,18 +40,24 @@ input{width:100%;padding:15px;margin:8px 0 4px;border:2px solid #e2e8f0;backgrou
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .action{background:white;padding:20px 8px;border-radius:14px;text-align:center;font-weight:bold;box-shadow:0 2px 8px #ddd;cursor:pointer}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 0;box-shadow:0 -2px 10px #ddd;text-align:center;font-size:12px;z-index:10}
-.bottom b{color:#2563eb}
+.bottom span{cursor:pointer}.bottom b{color:#2563eb}
 #noteBox{display:none;background:#f0fdf4;border:2px solid #16a34a;padding:16px;border-radius:12px;margin:12px 0}
 #certificate{display:none;background:white;border:6px double #b45309;border-radius:16px;padding:28px;text-align:center;margin:20px 0}
+.profileCard{background:white;border-radius:20px;box-shadow:0 4px 16px #cbd5e1;padding:35px 25px;text-align:center;margin-top:25px}
+.profileBig{font-size:80px}
+.profileInfo{text-align:left;background:#f8fafc;padding:18px;border-radius:14px;margin:22px 0;line-height:2}
+.logout{background:#dc2626;width:100%}
+.scheduleDay{background:white;padding:16px;border-radius:14px;margin:10px 0;box-shadow:0 2px 10px #dbeafe;border-left:6px solid #16a34a}
 @media(min-width:900px){
 .loginWrap{max-width:1050px;min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding:40px}
 .hero{padding:60px 35px;text-align:left}.logo{font-size:38px}.hero h1{font-size:46px}
 .quote{text-align:left;font-size:18px}
-#portal{max-width:1100px;padding:30px 30px 100px}
+#portal,#profilePage{max-width:1100px;padding:30px 30px 100px}
 .dashGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.dashGrid .card{margin:0}
 .subjectsGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.subject{margin:0}
 .actions{grid-template-columns:repeat(4,1fr)}
 .bottom{max-width:600px;margin:auto;border-radius:18px 18px 0 0}
+.profileCard{max-width:650px;margin:35px auto}
 }
 </style></head>
 <body>
@@ -65,35 +72,35 @@ input{width:100%;padding:15px;margin:8px 0 4px;border:2px solid #e2e8f0;backgrou
 </div>
 <p class="quote">"Every topper was once a beginner who refused to give up."</p>
 </div>
-
 <div class="card">
 <h2 style="margin-top:0">Student Login</h2>
 <label>Enter SUC Code*</label>
-<input id="suc" inputmode="numeric" placeholder="26030xxxxx"><p class="err" id="sucErr"></p>
+<input id="suc" inputmode="numeric" placeholder="Enter SUC"><p class="err" id="sucErr"></p>
 <label>Enter Password*</label>
 <input id="pass" type="password" inputmode="numeric" placeholder="Enter Password"><p class="err" id="passErr"></p>
 <button style="width:100%" onclick="login()">Login</button>
-<p id="msg" style="text-align:center">Loading data...</p>
+<p id="msg" style="text-align:center"></p>
 <small style="color:#64748b">Made for Students, by a Student</small>
 </div>
 </div>
 
 <div id="portal">
-<div class="top"><b>🎓 VIDYA <span style="color:#16a34a">SANGAMAM</span></b><span style="font-size:32px">👤</span></div>
+<div class="top"><b>🎓 VIDYA <span style="color:#16a34a">SANGAMAM</span></b><span class="profileIcon" onclick="showProfile()">👤</span></div>
 <h2 id="studentName" style="margin-bottom:2px"></h2>
 <p id="studentInfo" style="color:#64748b;margin-top:2px"></p>
 
 <div class="tabs">
-<button class="active">Mid 1</button>
-<button onclick="alert('Prefinal results will be available soon')">Prefinal</button>
-<button onclick="alert('Sem results will be available soon')">Sem</button>
+<button id="tab-mid" class="active" onclick="showExam('mid')">Mid</button>
+<button id="tab-prefinal" onclick="showExam('prefinal')">Prefinal</button>
+<button id="tab-sem" onclick="showExam('sem')">Sem</button>
 </div>
 
+<div id="examContent">
 <div class="dashGrid">
 <div class="card">🎓 <b>Academics</b><span class="badge" id="statusBadge">Average</span>
 <div class="big" id="academics"></div>
 <div class="bar"><div class="fill" id="acadBar"></div></div>
-<div class="score"><div>Total<h2 id="totalMarks"></h2></div><div>Percentage<h2 id="percentage"></h2></div></div></div>
+<div class="score"><div>SGPA<h2 id="sgpa"></h2></div><div>CGPA<h2 id="cgpa"></h2></div></div></div>
 
 <div class="card focus"><h3 id="focusTitle" style="margin-top:0">⚠️ Today's Focus</h3>
 <h2 id="focusSubject"></h2><p id="focusMarks"></p>
@@ -102,7 +109,13 @@ input{width:100%;padding:15px;margin:8px 0 4px;border:2px solid #e2e8f0;backgrou
 </div>
 
 <div id="noteBox"></div>
-<h2>My Subjects</h2><div class="subjectsGrid" id="subjects"></div>
+
+<h2 id="subjectsTitle">My Subjects</h2>
+<div class="subjectsGrid" id="subjects"></div>
+
+<h2>📅 My Study Schedule</h2>
+<p style="color:#64748b">Sem ki prepare avvalante ee schedule follow avvu. Don't give up!</p>
+<div id="schedule"></div>
 
 <h2>Quick Actions</h2>
 <div class="actions">
@@ -122,159 +135,225 @@ input{width:100%;padding:15px;margin:8px 0 4px;border:2px solid #e2e8f0;backgrou
 <p><b id="certScore"></b></p>
 <button onclick="window.print()">⬇ Download Certificate</button>
 </div>
+</div>
 
-<div class="bottom"><span><b>▦<br>Dashboard</b></span><span>📚<br>Notes</span><span>📄<br>Papers</span><span>🤝<br>Mentor</span></div>
+<div id="comingSoon" class="card" style="display:none;text-align:center">
+<h2 id="comingTitle"></h2>
+<p>Results will be available soon.</p>
+<p>Appativaraku Mid 1 weak subjects schedule follow ayyi Sem ki prepare avvu 📚</p>
+<button onclick="showExam('mid')">View Mid 1 Results</button>
+</div>
+
+<div class="bottom">
+<span onclick="showDashboard()"><b>▦<br>Dashboard</b></span>
+<span onclick="showNotes(focusName)">📚<br>Notes</span>
+<span onclick="alert('Previous papers will be available soon')">📄<br>Papers</span>
+<span onclick="alert('Mentors will be available soon')">🤝<br>Mentor</span>
+</div>
+</div>
+
+<div id="profilePage">
+<div class="top"><b>🎓 VIDYA <span style="color:#16a34a">SANGAMAM</span></b><span class="profileIcon" onclick="showDashboard()">👤</span></div>
+<div class="profileCard">
+<div class="profileBig">👤</div>
+<h2 id="profileName"></h2>
+<p id="profileInfo" style="color:#64748b"></p>
+<div class="profileInfo">
+🎓 <b>Course:</b> <span id="profileCourse"></span><br>
+📚 <b>Year / Sem:</b> <span id="profileYear"></span><br>
+🏫 <b>Section:</b> <span id="profileSection"></span>
+</div>
+<button class="logout" onclick="logout()">Logout</button>
+</div>
+<div class="bottom">
+<span onclick="showDashboard()">▦<br>Dashboard</span>
+<span onclick="showDashboard();showNotes(focusName)">📚<br>Notes</span>
+<span onclick="alert('Previous papers will be available soon')">📄<br>Papers</span>
+<span onclick="alert('Mentors will be available soon')">🤝<br>Mentor</span>
+</div>
 </div>
 
 <script>
-const SHEET_ID = "1CsiLfQkqPng3pDicNrj2WjNJy7Cjutb-Os7n4sZnEZk";
-const SHEET_URL = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv";
+const SHEET_ID="1CsiLfQkqPng3pDicNrj2WjNJy7Cjutb-Os7n4sZnEZk";
+const SHEET_URL="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:csv";
+let students=[],student=null,focusName="",currentAcademics=0,currentSGPA=0,allPassed=false,mySubjects=[];
 
-let students = [], student = null, focusName = "";
-let currentAcademics = 0, allPassed = false;
-
-fetch(SHEET_URL)
-.then(r => r.text())
-.then(text => {
-  students = parseCSV(text);
-  document.getElementById("msg").innerText = "Data loaded. Login chey.";
-})
-.catch(() => {
-  document.getElementById("msg").innerText = "Data load avvaledu. Sheet sharing check chey.";
-});
+fetch(SHEET_URL).then(r=>r.text()).then(t=>{students=parseCSV(t);})
+.catch(()=>{document.getElementById("msg").innerText="Data load avvaledu";});
 
 function parseCSV(text){
-  return text.trim().split("\n").map(line => {
-    let values = [], current = "", quotes = false;
-    for(let char of line){
-      if(char === '"') quotes = !quotes;
-      else if(char === "," && !quotes){ values.push(current); current = ""; }
-      else current += char;
-    }
-    values.push(current);
-    return values.map(v => v.trim().replace(/^"|"$/g, ""));
-  });
+return text.trim().split("\n").map(line=>{
+let values=[],current="",quotes=false;
+for(let char of line){
+if(char==='"')quotes=!quotes;
+else if(char===","&&!quotes){values.push(current);current="";}
+else current+=char;
+}
+values.push(current);
+return values.map(v=>v.trim().replace(/^"|"$/g,""));
+});
 }
 
+function gradePoint(p){return p>=90?10:p>=80?9:p>=70?8:p>=60?7:p>=50?6:p>=36?5:0}
+
 function showNotes(name){
-  let notes = {
-    "English":"1. Grammar Basics<br>2. Vocabulary<br>3. Reading Comprehension",
-    "AI":"1. What is AI<br>2. Types of AI<br>3. AI Applications",
-    "CFOT":"1. Computer Fundamentals<br>2. MS Office Basics<br>3. Internet Basics",
-    "C-LAN":"1. Variables and Data Types<br>2. Loops<br>3. Functions",
-    "Telugu":"1. Important Lessons<br>2. Grammar<br>3. Previous Questions"
-  };
-  let box = document.getElementById("noteBox");
-  box.style.display = "block";
-  box.innerHTML = "<h3>📚 " + name + " Easy Notes</h3><p>" + (notes[name] || "Notes coming soon") + "</p><b>3-Day Plan:</b> Day 1 Notes, Day 2 Questions, Day 3 Previous Paper";
-  box.scrollIntoView({behavior:"smooth"});
+let notes={
+"English":"1. Grammar Basics<br>2. Vocabulary<br>3. Reading Comprehension<br>4. Letter Writing",
+"AI":"1. What is AI<br>2. Types of AI<br>3. AI Applications<br>4. Machine Learning Basics",
+"CFOT":"1. Computer Fundamentals<br>2. MS Office Basics<br>3. Internet Basics<br>4. Computer Parts",
+"C-LAN":"1. Variables and Data Types<br>2. If, Else and Loops<br>3. Functions<br>4. Arrays",
+"Telugu":"1. Important Lessons<br>2. Grammar<br>3. Previous Questions<br>4. Letter Writing"
+};
+let box=document.getElementById("noteBox");
+box.style.display="block";
+box.innerHTML="<h3>📚 "+name+" Easy Notes</h3><p>"+(notes[name]||"Notes coming soon")+"</p><b>Sem Guidance:</b> Day 1 Notes chaduvu, Day 2 Important Questions practice chey, Day 3 Previous Paper rayi.";
+box.scrollIntoView({behavior:"smooth"});
 }
 
 function showCertificate(){
-  if(!allPassed){ alert("Pass all subjects to unlock your certificate"); return; }
-  let box = document.getElementById("certificate");
-  box.style.display = "block";
-  document.getElementById("certTitle").innerHTML =
-    currentAcademics > 71 ? "CERTIFICATE OF EXCELLENCE" : "CERTIFICATE OF ACHIEVEMENT";
-  document.getElementById("certName").innerHTML = student[1];
-  document.getElementById("certText").innerHTML =
-    "For successfully passing all subjects in " + student[2] + " Mid 1";
-  document.getElementById("certScore").innerHTML =
-    "Total: " + student[8] + "/250 • Percentage: " + student[9] + "%";
-  box.scrollIntoView({behavior:"smooth"});
+if(!allPassed){alert("Pass all subjects to unlock your certificate. Weak subject notes chadivi Sem lo pass avvu!");return;}
+let box=document.getElementById("certificate");
+box.style.display="block";
+document.getElementById("certTitle").innerHTML=currentAcademics>71?"CERTIFICATE OF EXCELLENCE":"CERTIFICATE OF ACHIEVEMENT";
+document.getElementById("certName").innerHTML=student[1];
+document.getElementById("certText").innerHTML="For successfully passing all subjects in "+student[2]+" Mid 1";
+document.getElementById("certScore").innerHTML="Total: "+student[8]+"/250 • Percentage: "+student[9]+"% • SGPA: "+currentSGPA.toFixed(2);
+box.scrollIntoView({behavior:"smooth"});
+}
+
+function makeSchedule(){
+let weak=[...mySubjects].sort((a,b)=>a.marks-b.marks);
+let first=weak[0],second=weak[1],third=weak[2];
+let days=[
+["Day 1",first.name+" Easy Notes chaduvu. Basics clear chesko."],
+["Day 2",first.name+" Important Questions practice chey."],
+["Day 3",first.name+" Previous Paper rayi."],
+["Day 4",second.name+" Easy Notes + Important Questions."],
+["Day 5",third.name+" revise chey, pass ayina subjects kuda chudu."],
+["Day 6","Anni subjects important questions okasari chudu."],
+["Day 7","Full Revision. Sem ki ready avvu. All the best! 🏆"]
+];
+document.getElementById("schedule").innerHTML=days.map(d=>
+'<div class="scheduleDay"><b>📅 '+d[0]+'</b><p style="margin:6px 0 0">'+d[1]+'</p></div>'
+).join("");
 }
 
 function showDashboard(){
-  let subjects = [
-    {name:"English", marks:Number(student[3]), total:50, icon:"📖", desc:"Grammar and communication"},
-    {name:"AI", marks:Number(student[4]), total:50, icon:"🤖", desc:"Artificial Intelligence basics"},
-    {name:"CFOT", marks:Number(student[5]), total:50, icon:"💻", desc:"Computer fundamentals"},
-    {name:"C-LAN", marks:Number(student[6]), total:50, icon:"⌨️", desc:"C programming basics"},
-    {name:"Telugu", marks:Number(student[7]), total:50, icon:"🌿", desc:"Telugu language and literature"}
-  ];
+document.getElementById("profilePage").style.display="none";
+document.getElementById("portal").style.display="block";
+window.scrollTo(0,0);
+}
 
-  let html = "", weakest = null, weakPercent = 101;
+function showProfile(){
+document.getElementById("portal").style.display="none";
+document.getElementById("profilePage").style.display="block";
+document.getElementById("profileName").innerHTML=student[1];
+document.getElementById("profileInfo").innerHTML=student[2]+" • SUC "+student[0];
+let parts=student[2].split("-");
+document.getElementById("profileCourse").innerHTML=parts[0]||student[2];
+document.getElementById("profileYear").innerHTML=parts.length>2?parts[1]+" Year / Sem "+parts[2]:"-";
+document.getElementById("profileSection").innerHTML=parts.length>3?parts[3]:student[2];
+window.scrollTo(0,0);
+}
 
-  subjects.forEach(function(sub){
-    let percent = sub.marks / sub.total * 100;
-    if(percent < weakPercent){ weakPercent = percent; weakest = sub; }
+function logout(){
+document.getElementById("profilePage").style.display="none";
+document.getElementById("portal").style.display="none";
+document.getElementById("loginPage").style.display="grid";
+document.getElementById("pass").value="";
+window.scrollTo(0,0);
+}
 
-    let color, bg, status, message, button;
-    if(sub.marks < 18){
-      color="#dc2626"; bg="#fee2e2"; status="🔴 FAIL";
-      message="Don't give up. Start with the basics, step by step.";
-      button="Start Easy Notes →";
-    }else if(percent <= 71){
-      color="#ea580c"; bg="#ffedd5"; status="🟠 PASS";
-      message="You passed. Practice important questions to score more.";
-      button="Practice Now →";
-    }else{
-      color="#16a34a"; bg="#dcfce7"; status="🟢 Excellent";
-      message="Great job! Revise once and help your friends learn this.";
-      button="Revise & Mentor →";
-    }
+function showExam(exam){
+["mid","prefinal","sem"].forEach(e=>document.getElementById("tab-"+e).className=e==exam?"active":"");
+if(exam!="mid"){
+document.getElementById("examContent").style.display="none";
+document.getElementById("comingSoon").style.display="block";
+document.getElementById("comingTitle").innerHTML=exam=="prefinal"?"Prefinal Results":"Sem Results";
+return;
+}
+document.getElementById("comingSoon").style.display="none";
+document.getElementById("examContent").style.display="block";
 
-    html += '<div class="subject" style="border-left-color:'+color+'" onclick="showNotes(\''+sub.name+'\')">'
-      + '<div class="subjectTop"><span class="icon">'+sub.icon+'</span>'
-      + '<span class="pill" style="background:'+bg+';color:'+color+'">'+status+' • '+Math.round(percent)+'%</span></div>'
-      + '<h3 style="margin:12px 0 4px">'+sub.name+'</h3>'
-      + '<small style="color:#64748b">'+sub.desc+'<br>'+message+'</small>'
-      + '<div class="miniBar"><div class="miniFill" style="width:'+percent+'%;background:'+color+'"></div></div>'
-      + '<div class="subjectTop"><span class="openNotes" style="color:'+color+'">'+button+'</span><b>'+sub.marks+'/'+sub.total+'</b></div></div>';
-  });
+mySubjects=[
+{name:"English",marks:Number(student[3]),total:50,icon:"📖",desc:"Grammar and communication"},
+{name:"AI",marks:Number(student[4]),total:50,icon:"🤖",desc:"Artificial Intelligence basics"},
+{name:"CFOT",marks:Number(student[5]),total:50,icon:"💻",desc:"Computer fundamentals"},
+{name:"C-LAN",marks:Number(student[6]),total:50,icon:"⌨️",desc:"C programming basics"},
+{name:"Telugu",marks:Number(student[7]),total:50,icon:"🌿",desc:"Telugu language and literature"}
+];
 
-  currentAcademics = Number(student[9]);
-  allPassed = subjects.every(s => s.marks >= 18);
-  focusName = weakest.name;
+let html="",weakest=null,weakPercent=101,points=0;
+mySubjects.forEach(function(sub){
+let percent=sub.marks/sub.total*100;
+points+=gradePoint(percent);
+if(percent<weakPercent){weakPercent=percent;weakest=sub;}
+let color,bg,status,message,button;
+if(sub.marks<18){
+color="#dc2626";bg="#fee2e2";status="🔴 Needs Focus";
+message="Don't give up. Start with the basics, step by step.";
+button="Start Easy Notes →";
+}else if(percent<=71){
+color="#ea580c";bg="#ffedd5";status="🟠 Keep Improving";
+message="You passed. Practice important questions to score more.";
+button="Practice Now →";
+}else{
+color="#16a34a";bg="#dcfce7";status="🟢 Excellent";
+message="Great job! Revise once and help your friends learn this.";
+button="Revise & Mentor →";
+}
+html+='<div class="subject" style="border-left-color:'+color+'" onclick="showNotes(\''+sub.name+'\')">'
++'<div class="subjectTop"><span class="icon">'+sub.icon+'</span><span class="pill" style="background:'+bg+';color:'+color+'">'+status+' • '+Math.round(percent)+'%</span></div>'
++'<h3 style="margin:12px 0 4px">'+sub.name+'</h3><small style="color:#64748b">'+sub.desc+'<br>'+message+'</small>'
++'<div class="miniBar"><div class="miniFill" style="width:'+percent+'%;background:'+color+'"></div></div>'
++'<div class="subjectTop"><span class="openNotes" style="color:'+color+'">'+button+'</span><b>'+sub.marks+'/'+sub.total+'</b></div></div>';
+});
 
-  document.getElementById("subjects").innerHTML = html;
-  document.getElementById("academics").innerHTML = currentAcademics + "%";
-  document.getElementById("acadBar").style.width = currentAcademics + "%";
-  document.getElementById("statusBadge").innerHTML =
-    !allPassed ? "Need Help" : currentAcademics <= 71 ? "Average" : "Good";
-  document.getElementById("totalMarks").innerHTML = student[8] + "/250";
-  document.getElementById("percentage").innerHTML = student[9] + "%";
-  document.getElementById("focusSubject").innerHTML = weakest.name;
+currentAcademics=Number(student[9]);
+currentSGPA=points/mySubjects.length;
+allPassed=mySubjects.every(s=>s.marks>=18);
+focusName=weakest.name;
 
-  if(weakest.marks < 18){
-    document.getElementById("focusTitle").innerHTML = "⚠️ Today's Focus";
-    document.getElementById("focusMarks").innerHTML =
-      weakest.marks + "/50 • Start with this subject to pass";
-  }else if(weakPercent <= 71){
-    document.getElementById("focusTitle").innerHTML = "🎯 Next Level";
-    document.getElementById("focusMarks").innerHTML =
-      weakest.marks + "/50 • All subjects passed. Improve this subject";
-  }else{
-    document.getElementById("focusTitle").innerHTML = "🏆 Topper Mode";
-    document.getElementById("focusMarks").innerHTML =
-      "Excellent performance in all subjects. Download your certificate";
-  }
+document.getElementById("subjects").innerHTML=html;
+document.getElementById("academics").innerHTML=currentAcademics+"%";
+document.getElementById("acadBar").style.width=currentAcademics+"%";
+document.getElementById("statusBadge").innerHTML=!allPassed?"Need Help":currentAcademics<=71?"Average":"Good";
+document.getElementById("sgpa").innerHTML=currentSGPA.toFixed(2);
+document.getElementById("cgpa").innerHTML=currentSGPA.toFixed(2);
+document.getElementById("focusSubject").innerHTML=weakest.name;
+document.getElementById("certificate").style.display="none";
+
+if(weakest.marks<18){
+document.getElementById("focusTitle").innerHTML="⚠️ Today's Focus";
+document.getElementById("focusMarks").innerHTML=weakest.marks+"/"+weakest.total+" • Start with this subject to pass";
+}else if(weakPercent<=71){
+document.getElementById("focusTitle").innerHTML="🎯 Next Level";
+document.getElementById("focusMarks").innerHTML=weakest.marks+"/"+weakest.total+" • All subjects passed. Improve this subject to increase your SGPA";
+}else{
+document.getElementById("focusTitle").innerHTML="🏆 Topper Mode";
+document.getElementById("focusMarks").innerHTML="Excellent performance in all subjects. Download your certificate and become a mentor for juniors";
+}
+makeSchedule();
 }
 
 function login(){
-  let id = document.getElementById("suc").value.trim();
-  let p = document.getElementById("pass").value.trim();
-
-  document.getElementById("sucErr").innerHTML =
-    id.length != 10 ? "Enter SUC of Length 10" : "";
-  document.getElementById("passErr").innerHTML =
-    p.length < 4 ? "Enter Password of Minimum Length 4" : "";
-
-  student = students.find(row => row[0] === id);
-
-  if(id.length == 10 && p == id.slice(-4) && student){
-    document.getElementById("loginPage").style.display = "none";
-    document.getElementById("portal").style.display = "block";
-    document.getElementById("studentName").innerHTML = student[1];
-    document.getElementById("studentInfo").innerHTML =
-      student[2] + " • SUC " + student[0];
-    showDashboard();
-    window.scrollTo(0,0);
-  }else if(id.length == 10 && p != id.slice(-4)){
-    document.getElementById("msg").innerHTML = "❌ Wrong Password";
-  }else if(id.length == 10){
-    document.getElementById("msg").innerHTML = "❌ SUC dorakaledu";
-  }
+let id=document.getElementById("suc").value.trim();
+let p=document.getElementById("pass").value.trim();
+document.getElementById("sucErr").innerHTML=id.length!=10?"Enter SUC of Length 10":"";
+document.getElementById("passErr").innerHTML=p.length<4?"Enter Password of Minimum Length 4":"";
+student=students.find(row=>row[0]===id);
+if(id.length==10&&p==id.slice(-4)&&student){
+document.getElementById("loginPage").style.display="none";
+document.getElementById("portal").style.display="block";
+document.getElementById("studentName").innerHTML=student[1];
+document.getElementById("studentInfo").innerHTML=student[2]+" • SUC "+student[0];
+showExam("mid");
+window.scrollTo(0,0);
+}else if(id.length==10&&p!=id.slice(-4)){
+document.getElementById("msg").innerHTML="❌ Wrong Password";
+}else if(id.length==10){
+document.getElementById("msg").innerHTML="❌ SUC dorakaledu";
+}
 }
 </script>
 </body></html>
