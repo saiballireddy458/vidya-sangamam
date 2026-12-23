@@ -110,11 +110,11 @@ input{width:100%;padding:15px;margin:8px 0 4px;border:2px solid #e2e8f0;backgrou
 
 <div id="noteBox"></div>
 
-<h2 id="subjectsTitle">My Subjects</h2>
+<h2>My Subjects</h2>
 <div class="subjectsGrid" id="subjects"></div>
 
 <h2>📅 My Study Schedule</h2>
-<p style="color:#64748b">Sem ki prepare avvalante ee schedule follow avvu. Don't give up!</p>
+<p style="color:#64748b">Follow this schedule to prepare for your Semester exams. Don't give up!</p>
 <div id="schedule"></div>
 
 <h2>Quick Actions</h2>
@@ -140,7 +140,7 @@ input{width:100%;padding:15px;margin:8px 0 4px;border:2px solid #e2e8f0;backgrou
 <div id="comingSoon" class="card" style="display:none;text-align:center">
 <h2 id="comingTitle"></h2>
 <p>Results will be available soon.</p>
-<p>Appativaraku Mid 1 weak subjects schedule follow ayyi Sem ki prepare avvu 📚</p>
+<p>Until then, follow your Mid 1 study schedule and prepare for the Semester exams 📚</p>
 <button onclick="showExam('mid')">View Mid 1 Results</button>
 </div>
 
@@ -179,7 +179,7 @@ const SHEET_URL="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx
 let students=[],student=null,focusName="",currentAcademics=0,currentSGPA=0,allPassed=false,mySubjects=[];
 
 fetch(SHEET_URL).then(r=>r.text()).then(t=>{students=parseCSV(t);})
-.catch(()=>{document.getElementById("msg").innerText="Data load avvaledu";});
+.catch(()=>{document.getElementById("msg").innerText="Unable to load data. Please try again.";});
 
 function parseCSV(text){
 return text.trim().split("\n").map(line=>{
@@ -206,12 +206,12 @@ let notes={
 };
 let box=document.getElementById("noteBox");
 box.style.display="block";
-box.innerHTML="<h3>📚 "+name+" Easy Notes</h3><p>"+(notes[name]||"Notes coming soon")+"</p><b>Sem Guidance:</b> Day 1 Notes chaduvu, Day 2 Important Questions practice chey, Day 3 Previous Paper rayi.";
+box.innerHTML="<h3>📚 "+name+" Easy Notes</h3><p>"+(notes[name]||"Notes will be available soon")+"</p><b>Semester Guidance:</b> Day 1 read the notes, Day 2 practice important questions, Day 3 write a previous paper.";
 box.scrollIntoView({behavior:"smooth"});
 }
 
 function showCertificate(){
-if(!allPassed){alert("Pass all subjects to unlock your certificate. Weak subject notes chadivi Sem lo pass avvu!");return;}
+if(!allPassed){alert("Pass all subjects to unlock your certificate. Read the weak subject notes and pass in the Semester exams!");return;}
 let box=document.getElementById("certificate");
 box.style.display="block";
 document.getElementById("certTitle").innerHTML=currentAcademics>71?"CERTIFICATE OF EXCELLENCE":"CERTIFICATE OF ACHIEVEMENT";
@@ -225,13 +225,13 @@ function makeSchedule(){
 let weak=[...mySubjects].sort((a,b)=>a.marks-b.marks);
 let first=weak[0],second=weak[1],third=weak[2];
 let days=[
-["Day 1",first.name+" Easy Notes chaduvu. Basics clear chesko."],
-["Day 2",first.name+" Important Questions practice chey."],
-["Day 3",first.name+" Previous Paper rayi."],
-["Day 4",second.name+" Easy Notes + Important Questions."],
-["Day 5",third.name+" revise chey, pass ayina subjects kuda chudu."],
-["Day 6","Anni subjects important questions okasari chudu."],
-["Day 7","Full Revision. Sem ki ready avvu. All the best! 🏆"]
+["Day 1","Read "+first.name+" Easy Notes. Clear your basics."],
+["Day 2","Practice "+first.name+" important questions."],
+["Day 3","Write a "+first.name+" previous paper."],
+["Day 4","Read "+second.name+" Easy Notes and practice important questions."],
+["Day 5","Revise "+third.name+" and check your passed subjects."],
+["Day 6","Revise important questions from all subjects."],
+["Day 7","Full revision. You are ready for the Semester exams. All the best! 🏆"]
 ];
 document.getElementById("schedule").innerHTML=days.map(d=>
 '<div class="scheduleDay"><b>📅 '+d[0]+'</b><p style="margin:6px 0 0">'+d[1]+'</p></div>'
@@ -280,7 +280,7 @@ mySubjects=[
 {name:"AI",marks:Number(student[4]),total:50,icon:"🤖",desc:"Artificial Intelligence basics"},
 {name:"CFOT",marks:Number(student[5]),total:50,icon:"💻",desc:"Computer fundamentals"},
 {name:"C-LAN",marks:Number(student[6]),total:50,icon:"⌨️",desc:"C programming basics"},
-{name:"Telugu",marks:Number(student[7]),total:50,icon:"🌿",desc:"Telugu language and literature"}
+{name:"Telugu",marks:Number(student[7]),total:50,icon:"🌿",desc:"Language and literature"}
 ];
 
 let html="",weakest=null,weakPercent=101,points=0;
@@ -352,7 +352,7 @@ window.scrollTo(0,0);
 }else if(id.length==10&&p!=id.slice(-4)){
 document.getElementById("msg").innerHTML="❌ Wrong Password";
 }else if(id.length==10){
-document.getElementById("msg").innerHTML="❌ SUC dorakaledu";
+document.getElementById("msg").innerHTML="❌ SUC not found";
 }
 }
 </script>
