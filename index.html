@@ -1,300 +1,123 @@
 <!DOCTYPE html>
-<html>
-<head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vidya Sangamam</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mid 1 Results</title>
 <style>
-*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#eef2ff;color:#1e293b}
-button{padding:15px;background:#2563eb;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
-input{width:100%;padding:15px;margin:8px 0;border:2px solid #e2e8f0;background:#f8fafc;border-radius:10px;font-size:16px}
-.card{background:#fff;padding:20px;border-radius:16px;box-shadow:0 4px 16px #cbd5e1;margin:14px 0}
-.err{color:#c2410c;text-align:right;font-size:13px;min-height:15px;margin:2px 0}
-.loginWrap{max-width:480px;margin:auto;padding:16px}
-.hero{background:linear-gradient(135deg,#2563eb,#16a34a);color:#fff;text-align:center;padding:26px 18px;border-radius:20px}
-.logo{font-size:27px;font-weight:bold}.logo span{color:#bbf7d0}
-.quote{font-style:italic;color:#475569;text-align:center;margin:18px 10px}
-#portal{display:none;max-width:480px;margin:auto;padding:18px 16px 90px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.big{font-size:38px;font-weight:bold}
-.badge{float:right;padding:5px 10px;border-radius:20px;background:#ffedd5;font-size:13px}
-.bar{height:8px;background:#e2e8f0;border-radius:10px;margin:12px 0}.fill{height:8px;border-radius:10px;background:#ea580c}
-.score{display:flex;gap:12px}.score div{flex:1;background:#f8fafc;padding:10px;border-radius:10px;text-align:center}
-.tabs{display:flex;gap:8px;margin:14px 0}.tabs button{flex:1;background:#fff;color:#334155;border:2px solid #e2e8f0;padding:12px 4px}
-.tabs .active{background:#2563eb;color:#fff}
-.two{display:flex;gap:10px}.two button{flex:1;font-size:14px}.notesBtn{background:#16a34a}
-.subject{background:#fff;padding:16px;border-radius:16px;margin:9px 0;box-shadow:0 2px 10px #dbeafe;cursor:pointer;border-left:6px solid #2563eb}
-.subjectTop{display:flex;justify-content:space-between;align-items:center}
-.icon{font-size:28px;background:#eff6ff;padding:8px;border-radius:12px}
-.pill{padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
-.miniBar{height:7px;background:#e2e8f0;border-radius:10px;margin-top:12px}.miniFill{height:7px;border-radius:10px}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.action{background:#fff;padding:20px 8px;border-radius:14px;text-align:center;font-weight:bold;box-shadow:0 2px 8px #ddd;cursor:pointer}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;box-shadow:0 -2px 10px #ddd;text-align:center;font-size:12px}
-.bottom span{cursor:pointer}
-.box{display:none;padding:16px;border-radius:12px;margin:12px 0;line-height:1.7}
-#noteBox{background:#f0fdf4;border:2px solid #16a34a}
-#paperBox{background:#eff6ff;border:2px solid #2563eb}
-#mentorBox{background:#fff7ed;border:2px solid #ea580c}
-#profileBox{display:none;background:#fff;padding:20px;border-radius:16px;box-shadow:0 4px 16px #cbd5e1;margin:14px 0;text-align:center}
-#certificate{display:none;background:#fff;border:6px double #b45309;border-radius:16px;padding:28px;text-align:center;margin:20px 0}
-#certList button{font-size:13px;padding:11px;margin:5px}
-@media(min-width:900px){
-.loginWrap{max-width:1050px;min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding:40px}
-.hero{padding:60px 35px;text-align:left}.logo{font-size:38px}.hero h1{font-size:46px}
-#portal{max-width:1100px;padding:30px 30px 100px}
-.dashGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.subjectsGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.actions{grid-template-columns:repeat(4,1fr)}
-.bottom{max-width:600px;margin:auto}}
-</style></head>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#dbeafe,#eef2ff);margin:0;padding:20px;min-height:100vh}
+.box{max-width:540px;margin:35px auto;background:#fff;padding:28px;border-radius:18px;box-shadow:0 10px 35px rgba(0,0,0,.16)}
+h1{text-align:center;color:#1e3a8a;margin:0 0 8px;font-size:28px}
+.sub{text-align:center;color:#64748b;margin:0 0 22px}
+input{width:100%;padding:15px;font-size:18px;border:2px solid #cbd5e1;border-radius:12px;text-align:center;outline:none}
+input:focus{border-color:#2563eb}
+button{width:100%;padding:15px;margin-top:12px;background:#2563eb;color:#fff;border:0;border-radius:12px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#1d4ed8}
+#msg{text-align:center;margin-top:16px;font-weight:bold;color:#334155}
+table{width:100%;border-collapse:collapse;margin-top:18px;overflow:hidden}
+td,th{border:1px solid #e2e8f0;padding:11px;text-align:left}
+th{background:#eff6ff;width:42%}
+.pass{color:#16a34a;font-weight:bold;float:right}
+.fail{color:#dc2626;font-weight:bold;float:right}
+.total{background:#fef9c3;font-size:17px}
+</style>
+</head>
 <body>
 
-<div class="loginWrap" id="loginPage">
-<div>
-<div class="hero">
-<div class="logo">🎓 VIDYA <span>SANGAMAM</span></div>
-<p style="letter-spacing:2px;font-size:10px">STUDENT LEARNING PLATFORM</p>
-<h1>Every Student Can Pass</h1>
-<p>👨‍🎓 👩‍🎓 📚 Marks • Notes • Papers • Mentors</p>
-</div>
-<p class="quote">"Every topper was once a beginner who refused to give up."</p>
-</div>
-<div class="card">
-<h2>Student Login</h2>
-<label>Enter SUC Code*</label>
-<input id="suc" inputmode="numeric" placeholder="Enter SUC">
-<p class="err" id="sucErr"></p>
-<label>Enter Password*</label>
-<input id="pass" type="password" inputmode="numeric" placeholder="Enter Password">
-<p class="err" id="passErr"></p>
-<button style="width:100%" onclick="login()">Login</button>
-<p id="msg" style="text-align:center"></p>
-<small style="color:#64748b">Made for Students, by a Student</small>
-</div>
-</div>
+<div class="box">
+  <h1>Mid 1 Results</h1>
+  <p class="sub">Enter your Student ID to check your result</p>
 
-<div id="portal">
-<div class="top">
-<b>🎓 VIDYA <span style="color:#16a34a">SANGAMAM</span></b>
-<span style="font-size:32px;cursor:pointer" onclick="showProfile()">👤</span>
-</div>
+  <input id="sid" type="text" inputmode="numeric" placeholder="Example: 2603000066">
+  <button onclick="searchResult()">Check Result</button>
 
-<div id="profileBox">
-<div style="font-size:56px">👤</div>
-<h2 id="pName"></h2>
-<p id="pInfo" style="color:#64748b"></p>
-<p>🎓 <b>Course:</b> BCA Data Science</p>
-<p>📚 <b>Year / Sem:</b> 3rd Year, 2nd Sem</p>
-<p>🏫 <b>Section:</b> BCA-Data Science-3-2</p>
-<button style="background:#dc2626;width:100%" onclick="location.reload()">Logout</button>
-</div>
-
-<h2 id="studentName" style="margin-bottom:2px"></h2>
-<p id="studentInfo" style="color:#64748b"></p>
-
-<div class="tabs">
-<button id="tab-mid" onclick="showExam('mid')">Mid</button>
-<button id="tab-prefinal" onclick="showExam('prefinal')">Prefinal</button>
-<button id="tab-sem" class="active" onclick="showExam('sem')">Sem</button>
-</div>
-
-<div class="dashGrid">
-<div class="card">🎓 <b>Academics</b><span class="badge" id="statusBadge">Average</span>
-<div class="big" id="academics"></div>
-<div class="bar"><div class="fill" id="acadBar"></div></div>
-<div class="score"><div>SGPA<h2 id="sgpa"></h2></div><div>CGPA<h2 id="cgpa"></h2></div></div>
-</div>
-
-<div class="card" style="border:2px solid #fecaca">
-<h3 id="focusTitle">⚠️ Today's Focus</h3>
-<h2 id="focusSubject"></h2>
-<p id="focusMarks"></p>
-<div class="two">
-<button class="notesBtn" onclick="showNotes(focusName)">📚 Easy Notes</button>
-<button onclick="showPapers()">📄 Previous Paper</button>
-</div>
-</div>
-</div>
-
-<div id="noteBox" class="box"></div>
-<div id="paperBox" class="box"></div>
-<div id="mentorBox" class="box"></div>
-
-<h2>My Subjects</h2>
-<div class="subjectsGrid" id="subjects"></div>
-
-<h2>Quick Actions</h2>
-<div class="actions">
-<div class="action" onclick="showNotes(focusName)">📚<br>Easy Notes</div>
-<div class="action" onclick="showPapers()">📄<br>Previous Papers</div>
-<div class="action" onclick="showMentors()">🤝<br>Mentor</div>
-<div class="action" onclick="showCertificate()">🏆<br>Certificate</div>
-</div>
-
-<div id="certificate">
-<div style="font-size:42px">🏆</div>
-<h2 style="color:#b45309">VIDYA SANGAMAM</h2>
-<p id="certTitle" style="letter-spacing:2px;font-size:12px">SUBJECT CERTIFICATES</p>
-<p>This certificate is proudly presented to</p>
-<h2 id="certName"></h2>
-<p id="certText"></p>
-<p><b id="certScore"></b></p>
-<div id="certList"></div>
-<button onclick="window.print()">⬇ Download Certificate</button>
-</div>
-
-<div class="bottom">
-<span onclick="window.scrollTo({top:0,behavior:'smooth'})"><b style="color:#2563eb">▦<br>Dashboard</b></span>
-<span onclick="showNotes(focusName)">📚<br>Notes</span>
-<span onclick="showPapers()">📄<br>Papers</span>
-<span onclick="showMentors()">🤝<br>Mentor</span>
-</div>
+  <div id="msg">Loading data...</div>
+  <div id="result"></div>
 </div>
 
 <script>
-let student={name:"Naga Satya Venkatesh Balireddy",group:"BCA-Data Science-3-2",suc:""};
-let exams={
-mid:[["Machine Learning",20,30,4],["Supervised Machine Learning",16,30,4],["Unsupervised Machine Learning",9,30,4],["Advanced Data Analysis using Python",22,30,4],["IoT",14,30,4],["PHP",22,30,4],["Environment Education",20,25,2]],
-prefinal:[["Machine Learning",48,70,4],["Supervised Machine Learning",39,70,4],["Unsupervised Machine Learning",21,70,4],["Advanced Data Analysis using Python",54,70,4],["IoT",34,70,4],["PHP",50,70,4],["Environment Education",42,50,2]],
-sem:[["Machine Learning",54,70,4],["Supervised Machine Learning",44,70,4],["Unsupervised Machine Learning",24,70,4],["Advanced Data Analysis using Python",60,70,4],["IoT",38,70,4],["PHP",56,70,4],["Environment Education",45,50,2]]
-};
-Object.keys(exams).forEach(k=>exams[k]=exams[k].map(a=>({name:a[0],marks:a[1],total:a[2],credits:a[3]})));
-let previousSGPA=[7.5,7.8,8.0],focusName="",currentSubjects=[];
+const SHEET_ID = "1CsiLfQkqPng3pDicNrj2WjNJy7Cjutb-Os7n4sZnEZk";
+const SHEET_URL = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv";
 
-function gradePoint(p){return p>=90?10:p>=80?9:p>=70?8:p>=60?7:p>=50?6:p>=40?5:0}
+let students = [];
 
-function openBox(id,html){
-["noteBox","paperBox","mentorBox"].forEach(b=>document.getElementById(b).style.display="none");
-let box=document.getElementById(id);
-box.style.display="block";box.innerHTML=html;
-box.scrollIntoView({behavior:"smooth"});
+fetch(SHEET_URL)
+  .then(response => response.text())
+  .then(text => {
+    students = parseCSV(text);
+    document.getElementById("msg").innerText = "Data loaded. Enter your Student ID.";
+  })
+  .catch(() => {
+    document.getElementById("msg").innerText = "Data load avvaledu. Sheet sharing check chey.";
+  });
+
+function parseCSV(text) {
+  return text.trim().split("\n").map(line => {
+    let values = [], current = "", insideQuotes = false;
+
+    for (let char of line) {
+      if (char === '"') {
+        insideQuotes = !insideQuotes;
+      } else if (char === "," && !insideQuotes) {
+        values.push(current);
+        current = "";
+      } else {
+        current += char;
+      }
+    }
+
+    values.push(current);
+    return values.map(value => value.trim().replace(/^"|"$/g, ""));
+  });
 }
 
-function showProfile(){
-let box=document.getElementById("profileBox");
-box.style.display=box.style.display=="block"?"none":"block";
-document.getElementById("pName").innerHTML=student.name;
-document.getElementById("pInfo").innerHTML=student.group+" • SUC "+student.suc;
+function getStatus(mark) {
+  return Number(mark) >= 18
+    ? '<span class="pass">PASS</span>'
+    : '<span class="fail">FAIL</span>';
 }
 
-function showNotes(name){
-let notes={
-"Machine Learning":"1. Types of ML<br>2. Linear Regression<br>3. Classification vs Regression",
-"Supervised Machine Learning":"1. Decision Tree<br>2. KNN Algorithm<br>3. SVM",
-"Unsupervised Machine Learning":"1. K-Means Clustering<br>2. Hierarchical Clustering<br>3. PCA",
-"Advanced Data Analysis using Python":"1. Pandas DataFrame<br>2. NumPy Arrays<br>3. Matplotlib Graphs",
-"IoT":"1. IoT Architecture<br>2. Sensors and Actuators<br>3. Arduino Basics",
-"PHP":"1. PHP Forms<br>2. MySQL Connection<br>3. Sessions and Cookies",
-"Environment Education":"1. Pollution Types<br>2. Natural Resources<br>3. Sustainable Development"
-};
-openBox("noteBox","<h3>📚 "+name+" Easy Notes</h3><p>"+notes[name]+"</p><b>3-Day Plan:</b> Day 1 Notes, Day 2 Questions, Day 3 Previous Paper");
+function searchResult() {
+  const id = document.getElementById("sid").value.trim();
+  const student = students.find(row => row[0] === id);
+  const msg = document.getElementById("msg");
+  const result = document.getElementById("result");
+
+  if (!id) {
+    msg.innerText = "Student ID enter chey.";
+    result.innerHTML = "";
+    return;
+  }
+
+  if (!student) {
+    msg.innerText = "Student ID dorakaledu. Correct ga enter chey.";
+    result.innerHTML = "";
+    return;
+  }
+
+  msg.innerText = "";
+
+  result.innerHTML = `
+    <table>
+      <tr><th>Name</th><td>${student[1]}</td></tr>
+      <tr><th>Student ID</th><td>${student[0]}</td></tr>
+      <tr><th>Class</th><td>${student[2]}</td></tr>
+      <tr><th>English</th><td>${student[3]}/50 ${getStatus(student[3])}</td></tr>
+      <tr><th>AI</th><td>${student[4]}/50 ${getStatus(student[4])}</td></tr>
+      <tr><th>CFOT</th><td>${student[5]}/50 ${getStatus(student[5])}</td></tr>
+      <tr><th>C-LAN</th><td>${student[6]}/50 ${getStatus(student[6])}</td></tr>
+      <tr><th>Telugu</th><td>${student[7]}/50 ${getStatus(student[7])}</td></tr>
+      <tr class="total"><th>Total</th><td><b>${student[8]}/250</b></td></tr>
+      <tr class="total"><th>Percentage</th><td><b>${student[9]}%</b></td></tr>
+    </table>
+  `;
 }
 
-function showPapers(){
-let html="<h3>📄 Previous Papers - Repeated Questions</h3>";
-currentSubjects.forEach(sub=>{
-html+="<p><b>"+sub.name+"</b><br>⭐ Most repeated: Unit 1 and Unit 3 questions<br>📝 Write answers in points with diagrams</p>";
+document.getElementById("sid").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") searchResult();
 });
-html+="<b>Tip:</b> First solve your weakest subject paper.";
-openBox("paperBox",html);
-}
-
-function showMentors(){
-let html="<h3>🤝 Peer Mentors</h3><p>Stuck in a subject? Ask a topper from your own class.</p>";
-currentSubjects.forEach(sub=>{
-let percent=sub.marks/sub.total*100;
-if(percent>71)html+="<p>🟢 <b>"+sub.name+"</b><br>You scored "+Math.round(percent)+"%. You can mentor your friends.</p>";
-else if(percent<40)html+="<p>🔴 <b>"+sub.name+"</b><br>Ask your class topper to explain basics 30 minutes daily.</p>";
-});
-html+="<b>Rule:</b> Mentor explains, you write.";
-openBox("mentorBox",html);
-}
-
-function showCertificate(){
-let box=document.getElementById("certificate");
-box.style.display="block";
-document.getElementById("certTitle").innerHTML="SUBJECT CERTIFICATES";
-document.getElementById("certName").innerHTML=student.name;
-document.getElementById("certText").innerHTML="Select a passed subject";
-document.getElementById("certScore").innerHTML="";
-let html="";
-currentSubjects.forEach(sub=>{
-let percent=sub.marks/sub.total*100;
-if(percent>=40)html+='<button style="background:#16a34a" onclick="subjectCertificate(\''+sub.name+'\')">🏆 '+sub.name+'</button>';
-else html+='<button style="background:#cbd5e1;color:#475569" onclick="alert(\'Pass '+sub.name+' to unlock\')">🔒 '+sub.name+'</button>';
-});
-document.getElementById("certList").innerHTML=html;
-box.scrollIntoView({behavior:"smooth"});
-}
-
-function subjectCertificate(name){
-let sub=currentSubjects.find(s=>s.name==name);
-let percent=sub.marks/sub.total*100;
-document.getElementById("certTitle").innerHTML=percent>71?"CERTIFICATE OF EXCELLENCE":"CERTIFICATE OF ACHIEVEMENT";
-document.getElementById("certText").innerHTML="For successfully passing <b>"+sub.name+"</b> in "+student.group;
-document.getElementById("certScore").innerHTML="Marks: "+sub.marks+"/"+sub.total+" • "+percent.toFixed(2)+"%";
-}
-
-function showExam(exam){
-["mid","prefinal","sem"].forEach(e=>document.getElementById("tab-"+e).className=e==exam?"active":"");
-let subjects=exams[exam],credits=0,points=0,totalMarks=0,totalMax=0,html="",weakest=null,weakPercent=101;
-currentSubjects=subjects;
-let icons={"Machine Learning":"🤖","Supervised Machine Learning":"🎯","Unsupervised Machine Learning":"🧩","Advanced Data Analysis using Python":"🐍","IoT":"📡","PHP":"🌐","Environment Education":"🌱"};
-subjects.forEach(sub=>{
-let percent=sub.marks/sub.total*100;
-credits+=sub.credits;points+=sub.credits*gradePoint(percent);
-totalMarks+=sub.marks;totalMax+=sub.total;
-if(percent<weakPercent){weakPercent=percent;weakest=sub}
-let color,bg,status,message;
-if(percent<40){color="#dc2626";bg="#fee2e2";status="🔴 Needs Focus";message="Don't give up. Start with basics.";}
-else if(percent<=71){color="#ea580c";bg="#ffedd5";status="🟠 Keep Improving";message="You passed. Practice to score more.";}
-else{color="#16a34a";bg="#dcfce7";status="🟢 Excellent";message="Great job! Help your friends learn this.";}
-html+='<div class="subject" style="border-left-color:'+color+'" onclick="showNotes(\''+sub.name+'\')">'
-+'<div class="subjectTop"><span class="icon">'+icons[sub.name]+'</span>'
-+'<span class="pill" style="background:'+bg+';color:'+color+'">'+status+' • '+Math.round(percent)+'%</span></div>'
-+'<h3>'+sub.name+'</h3><small style="color:#64748b">'+message+'</small>'
-+'<div class="miniBar"><div class="miniFill" style="width:'+percent+'%;background:'+color+'"></div></div>'
-+'<div class="subjectTop"><b style="color:'+color+'">Open Notes →</b><b>'+sub.marks+'/'+sub.total+'</b></div></div>';
-});
-let sgpa=points/credits;
-let cgpa=previousSGPA.concat(sgpa).reduce((a,b)=>a+b,0)/4;
-let academics=totalMarks/totalMax*100;
-focusName=weakest.name;
-document.getElementById("certificate").style.display="none";
-document.getElementById("subjects").innerHTML=html;
-document.getElementById("academics").innerHTML=academics.toFixed(2)+"%";
-document.getElementById("acadBar").style.width=academics+"%";
-document.getElementById("statusBadge").innerHTML=academics<40?"Need Help":academics<=71?"Average":"Good";
-document.getElementById("sgpa").innerHTML=exam=="sem"?sgpa.toFixed(2):"-";
-document.getElementById("cgpa").innerHTML=exam=="sem"?cgpa.toFixed(2):"-";
-document.getElementById("focusSubject").innerHTML=weakest.name;
-if(weakPercent<40){
-document.getElementById("focusTitle").innerHTML="⚠️ Today's Focus";
-document.getElementById("focusMarks").innerHTML=weakest.marks+"/"+weakest.total+" • Start with this subject to pass";
-}else if(weakPercent<=71){
-document.getElementById("focusTitle").innerHTML="🎯 Next Level";
-document.getElementById("focusMarks").innerHTML=weakest.marks+"/"+weakest.total+" • All subjects passed. Improve this to increase SGPA";
-}else{
-document.getElementById("focusTitle").innerHTML="🏆 Topper Mode";
-document.getElementById("focusMarks").innerHTML="Excellent in all subjects. Download certificate and mentor juniors";
-}
-}
-
-function login(){
-let s=document.getElementById("suc").value;
-let p=document.getElementById("pass").value;
-document.getElementById("sucErr").innerHTML=s.length!=10?"Enter SUC of Length 10":"";
-document.getElementById("passErr").innerHTML=p.length<4?"Enter Password of Minimum Length 4":"";
-if(s.length==10&&p==s.slice(-4)){
-student.suc=s;
-document.getElementById("loginPage").style.display="none";
-document.getElementById("portal").style.display="block";
-document.getElementById("studentName").innerHTML=student.name;
-document.getElementById("studentInfo").innerHTML=student.group+" • SUC "+s;
-showExam("sem");window.scrollTo(0,0);
-}else if(s.length==10&&p.length>=4){
-document.getElementById("msg").innerHTML="❌ Wrong Password";
-}
-}
 </script>
+
 </body>
 </html>
