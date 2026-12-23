@@ -251,7 +251,7 @@ document.getElementById("profileName").innerHTML=student[1];
 document.getElementById("profileInfo").innerHTML=student[2]+" • SUC "+student[0];
 let parts=student[2].split("-");
 document.getElementById("profileCourse").innerHTML=parts[0]||student[2];
-document.getElementById("profileYear").innerHTML=parts.length>2?parts[1]+" Year / Sem "+parts[2]:"-";
+document.getElementById("profileYear").innerHTML="1 Semester";
 document.getElementById("profileSection").innerHTML=parts.length>3?parts[3]:student[2];
 window.scrollTo(0,0);
 }
