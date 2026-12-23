@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vidya Sangamam - Every Student Can Pass</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial;margin:0;background:#eef2ff;color:#1e293b}
+button{padding:15px;background:#2563eb;color:white;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
+input{width:100%;padding:15px;margin:8px 0 4px;border:2px solid #e2e8f0;background:#f8fafc;border-radius:10px;font-size:16px}
+.card{background:white;padding:20px;border-radius:16px;box-shadow:0 4px 16px #cbd5e1;margin:14px 0}
+.err{color:#c2410c;text-align:right;margin:2px 0 8px;font-size:13px;min-height:15px}
+.loginWrap{max-width:480px;margin:auto;padding:16px}
+.hero{background:linear-gradient(135deg,#2563eb,#16a34a);color:white;text-align:center;padding:26px 18px;border-radius:20px}
+.logo{font-size:27px;font-weight:bold}.logo span{color:#bbf7d0}
+.sub{letter-spacing:2px;font-size:10px;opacity:.9;margin:5px}
+.hero h1{font-size:28px;margin:12px 0 6px}
+.quote{font-style:italic;color:#475569;text-align:center;font-size:15px;line-height:1.5;margin:18px 10px}
+#portal{display:none;max-width:480px;margin:auto;padding:18px 16px 90px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.big{font-size:38px;font-weight:bold}
+.badge{float:right;padding:5px 10px;border-radius:20px;background:#ffedd5;font-size:13px}
+.bar{height:8px;background:#e2e8f0;border-radius:10px;margin:12px 0}
+.fill{height:8px;border-radius:10px;background:#ea580c}
+.score{display:flex;gap:12px}.score div{flex:1;background:#f8fafc;padding:10px;border-radius:10px;text-align:center}
+.tabs{display:flex;gap:8px;margin:14px 0}
+.tabs button{flex:1;background:white;color:#334155;border:2px solid #e2e8f0;padding:12px 4px}
+.tabs .active{background:#2563eb;color:white;border-color:#2563eb}
+.focus{border:2px solid #fecaca}
+.two{display:flex;gap:10px}.two button{flex:1;font-size:14px}
+.notesBtn{background:#16a34a}.paperBtn{background:#2563eb}
+.subject{background:white;padding:16px;border-radius:16px;margin:9px 0;box-shadow:0 2px 10px #dbeafe;cursor:pointer;border-left:6px solid #2563eb;transition:.2s}
+.subject:hover{transform:translateY(-3px);box-shadow:0 8px 20px #bfdbfe}
+.subjectTop{display:flex;justify-content:space-between;align-items:center}
+.icon{font-size:28px;background:#eff6ff;padding:8px;border-radius:12px}
+.pill{padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.miniBar{height:7px;background:#e2e8f0;border-radius:10px;margin-top:12px}
+.miniFill{height:7px;border-radius:10px}
+.openNotes{font-weight:bold;font-size:13px;margin-top:10px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.action{background:white;padding:20px 8px;border-radius:14px;text-align:center;font-weight:bold;box-shadow:0 2px 8px #ddd;cursor:pointer}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 0;box-shadow:0 -2px 10px #ddd;text-align:center;font-size:12px;z-index:10}
+.bottom b{color:#2563eb}
+#noteBox{display:none;background:#f0fdf4;border:2px solid #16a34a;padding:16px;border-radius:12px;margin:12px 0}
+#certificate{display:none;background:white;border:6px double #b45309;border-radius:16px;padding:28px;text-align:center;margin:20px 0}
+@media(min-width:900px){
+.loginWrap{max-width:1050px;min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding:40px}
+.hero{padding:60px 35px;text-align:left}.logo{font-size:38px}.hero h1{font-size:46px}
+.quote{text-align:left;font-size:18px}
+#portal{max-width:1100px;padding:30px 30px 100px}
+.dashGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.dashGrid .card{margin:0}
+.subjectsGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.subject{margin:0}
+.actions{grid-template-columns:repeat(4,1fr)}
+.bottom{max-width:600px;margin:auto;border-radius:18px 18px 0 0}
+}
+</style></head>
+<body>
+<div class="loginWrap" id="loginPage">
+<div>
+<div class="hero">
+<div class="logo">🎓 VIDYA <span>SANGAMAM</span></div>
+<div class="sub">STUDENT LEARNING PLATFORM</div>
+<h1>Every Student Can Pass</h1>
+<p>👨‍🎓 👩‍🎓 📚 &nbsp; Marks • Notes • Papers • Mentors</p>
+</div>
+<p class="quote">"Every topper was once a beginner who refused to give up."</p>
+</div>
+<div class="card">
+<h2 style="margin-top:0">Student Login</h2>
+<label>Enter SUC Code*</label>
+<input id="suc" inputmode="numeric" placeholder="Enter SUC"><p class="err" id="sucErr"></p>
+<label>Enter Password*</label>
+<input id="pass" type="password" inputmode="numeric" placeholder="Enter Password"><p class="err" id="passErr"></p>
+<button style="width:100%" onclick="login()">Login</button>
+<p id="msg" style="text-align:center"></p>
+<small style="color:#64748b">Made for Students, by a Student</small>
+</div>
+</div>
+
+<div id="portal">
+<div class="top"><b>🎓 VIDYA <span style="color:#16a34a">SANGAMAM</span></b><span style="font-size:32px">👤</span></div>
+<h2 id="studentName" style="margin-bottom:2px"></h2>
+<p id="studentInfo" style="color:#64748b;margin-top:2px"></p>
+<div class="tabs">
+<button id="tab-mid" onclick="showExam('mid')">Mid</button>
+<button id="tab-prefinal" onclick="showExam('prefinal')">Prefinal</button>
+<button id="tab-sem" class="active" onclick="showExam('sem')">Sem</button>
+</div>
+<div class="dashGrid">
+<div class="card">🎓 <b>Academics</b><span class="badge" id="statusBadge">Average</span>
+<div class="big" id="academics"></div>
+<div class="bar"><div class="fill" id="acadBar"></div></div>
+<div class="score"><div>SGPA<h2 id="sgpa"></h2></div><div>CGPA<h2 id="cgpa"></h2></div></div></div>
+<div class="card focus"><h3 id="focusTitle" style="margin-top:0">⚠️ Today's Focus</h3>
+<h2 id="focusSubject"></h2><p id="focusMarks"></p>
+<div class="two"><button class="notesBtn" onclick="showNotes(focusName)">📚 Easy Notes</button>
+<button class="paperBtn" onclick="alert('Previous papers will be available soon')">📄 Previous Paper</button></div></div>
+</div>
+<div id="noteBox"></div>
+<h2>My Subjects</h2><div class="subjectsGrid" id="subjects"></div>
+<h2>Quick Actions</h2>
+<div class="actions">
+<div class="action" onclick="showNotes(focusName)">📚<br>Easy Notes</div>
+<div class="action" onclick="alert('Previous papers will be available soon')">📄<br>Previous Papers</div>
+<div class="action" onclick="alert('Mentors will be available soon')">🤝<br>Mentor</div>
+<div class="action" onclick="showCertificate()">🏆<br>Certificate</div>
+</div>
+<div id="certificate">
+<div style="font-size:42px">🏆</div>
+<h2 style="color:#b45309;margin:6px">VIDYA SANGAMAM</h2>
+<p style="letter-spacing:2px;font-size:12px" id="certTitle">CERTIFICATE OF ACHIEVEMENT</p>
+<p>This certificate is proudly presented to</p>
+<h2 id="certName"></h2>
+<p id="certText"></p>
+<p><b id="certScore"></b></p>
+<button onclick="window.print()">⬇ Download Certificate</button>
+</div>
+<div class="bottom"><span><b>▦<br>Dashboard</b></span><span>📚<br>Notes</span><span>📄<br>Papers</span><span>🤝<br>Mentor</span></div>
+</div>
+
+<script>
+let student={name:"Naga Satya Venkatesh Balireddy",group:"BCA-Data Science-3-2"};
+let exams={
+mid:[
+{name:"Machine Learning",marks:20,total:30,credits:4},
+{name:"Supervised Machine Learning",marks:16,total:30,credits:4},
+{name:"Unsupervised Machine Learning",marks:9,total:30,credits:4},
+{name:"Advanced Data Analysis using Python",marks:22,total:30,credits:4},
+{name:"IoT",marks:14,total:30,credits:4},
+{name:"PHP",marks:22,total:30,credits:4},
+{name:"Environment Education",marks:20,total:25,credits:2}],
+prefinal:[
+{name:"Machine Learning",marks:48,total:70,credits:4},
+{name:"Supervised Machine Learning",marks:39,total:70,credits:4},
+{name:"Unsupervised Machine Learning",marks:21,total:70,credits:4},
+{name:"Advanced Data Analysis using Python",marks:54,total:70,credits:4},
+{name:"IoT",marks:34,total:70,credits:4},
+{name:"PHP",marks:50,total:70,credits:4},
+{name:"Environment Education",marks:42,total:50,credits:2}],
+sem:[
+{name:"Machine Learning",marks:54,total:70,credits:4},
+{name:"Supervised Machine Learning",marks:44,total:70,credits:4},
+{name:"Unsupervised Machine Learning",marks:24,total:70,credits:4},
+{name:"Advanced Data Analysis using Python",marks:60,total:70,credits:4},
+{name:"IoT",marks:38,total:70,credits:4},
+{name:"PHP",marks:56,total:70,credits:4},
+{name:"Environment Education",marks:45,total:50,credits:2}]
+};
+let previousSGPA=[7.50,7.80,8.00],focusName="";
+let currentAcademics=0,currentSGPA=0,allPassed=false;
+function gradePoint(p){return p>=90?10:p>=80?9:p>=70?8:p>=60?7:p>=50?6:p>=40?5:0}
+function showNotes(name){
+let notes={
+"Machine Learning":"1. Types of ML<br>2. Linear Regression<br>3. Classification vs Regression",
+"Supervised Machine Learning":"1. Decision Tree<br>2. KNN Algorithm<br>3. SVM",
+"Unsupervised Machine Learning":"1. K-Means Clustering<br>2. Hierarchical Clustering<br>3. PCA",
+"Advanced Data Analysis using Python":"1. Pandas DataFrame<br>2. NumPy Arrays<br>3. Matplotlib Graphs",
+"IoT":"1. IoT Architecture<br>2. Sensors and Actuators<br>3. Arduino Basics",
+"PHP":"1. PHP Forms<br>2. MySQL Connection<br>3. Sessions and Cookies",
+"Environment Education":"1. Pollution Types<br>2. Natural Resources<br>3. Sustainable Development"
+};
+let box=document.getElementById("noteBox");box.style.display="block";
+box.innerHTML="<h3>📚 "+name+" Easy Notes</h3><p>"+(notes[name]||"Start with important questions")+"</p><b>3-Day Plan:</b> Day 1 Notes, Day 2 Questions, Day 3 Previous Paper";
+box.scrollIntoView({behavior:"smooth"});
+}
+function showCertificate(){
+if(!allPassed){alert("Pass all subjects to unlock your certificate");return;}
+let box=document.getElementById("certificate");
+box.style.display="block";
+document.getElementById("certTitle").innerHTML=currentAcademics>71?"CERTIFICATE OF EXCELLENCE":"CERTIFICATE OF ACHIEVEMENT";
+document.getElementById("certName").innerHTML=student.name;
+document.getElementById("certText").innerHTML=(currentAcademics>71?"For excellent performance in ":"For successfully passing all subjects in ")+student.group;
+document.getElementById("certScore").innerHTML="Academics: "+currentAcademics.toFixed(2)+"% &nbsp;•&nbsp; SGPA: "+currentSGPA.toFixed(2);
+box.scrollIntoView({behavior:"smooth"});
+}
+function showExam(exam){
+["mid","prefinal","sem"].forEach(e=>document.getElementById("tab-"+e).className=e==exam?"active":"");
+let subjects=exams[exam],credits=0,points=0,totalMarks=0,totalMax=0,html="",weakest=null,weakPercent=101;
+subjects.forEach(function(sub){
+let percent=sub.marks/sub.total*100;
+credits+=sub.credits;points+=sub.credits*gradePoint(percent);totalMarks+=sub.marks;totalMax+=sub.total;
+if(percent<weakPercent){weakPercent=percent;weakest=sub}
+let info={
+"Machine Learning":["🤖","Build smart models"],
+"Supervised Machine Learning":["🎯","Learn from labelled data"],
+"Unsupervised Machine Learning":["🧩","Find hidden patterns"],
+"Advanced Data Analysis using Python":["🐍","Pandas, NumPy and graphs"],
+"IoT":["📡","Connect devices to the internet"],
+"PHP":["🌐","Build dynamic websites"],
+"Environment Education":["🌱","Protect nature, save future"]
+}[sub.name]||["📚","Start learning"];
+let color,bg,status,message,button;
+if(percent<40){
+color="#dc2626";bg="#fee2e2";status="🔴 Needs Focus";
+message="Don't give up. Start with the basics, step by step.";
+button="Start Easy Notes →";
+}else if(percent<=71){
+color="#ea580c";bg="#ffedd5";status="🟠 Keep Improving";
+message="You passed. Practice important questions to score more.";
+button="Practice Now →";
+}else{
+color="#16a34a";bg="#dcfce7";status="🟢 Excellent";
+message="Great job! Revise once and help your friends learn this.";
+button="Revise & Mentor →";
+}
+html+='<div class="subject" style="border-left-color:'+color+'" onclick="showNotes(\''+sub.name+'\')">'
++'<div class="subjectTop"><span class="icon">'+info[0]+'</span><span class="pill" style="background:'+bg+';color:'+color+'">'+status+' • '+Math.round(percent)+'%</span></div>'
++'<h3 style="margin:12px 0 4px">'+sub.name+'</h3><small style="color:#64748b">'+info[1]+'<br>'+message+'</small>'
++'<div class="miniBar"><div class="miniFill" style="width:'+percent+'%;background:'+color+'"></div></div>'
++'<div class="subjectTop"><span class="openNotes" style="color:'+color+'">'+button+'</span><b>'+sub.marks+'/'+sub.total+'</b></div></div>';
+});
+let sgpa=points/credits,cgpa=previousSGPA.concat(sgpa).reduce((a,b)=>a+b,0)/4,academics=totalMarks/totalMax*100;
+focusName=weakest.name;
+currentAcademics=academics;currentSGPA=sgpa;
+allPassed=subjects.every(s=>s.marks/s.total*100>=40);
+document.getElementById("certificate").style.display="none";
+document.getElementById("subjects").innerHTML=html;
+document.getElementById("academics").innerHTML=academics.toFixed(2)+"%";
+document.getElementById("acadBar").style.width=academics+"%";
+document.getElementById("statusBadge").innerHTML=academics<40?"Need Help":academics<=71?"Average":"Good";
+document.getElementById("sgpa").innerHTML=exam=="sem"?sgpa.toFixed(2):"-";
+document.getElementById("cgpa").innerHTML=exam=="sem"?cgpa.toFixed(2):"-";
+document.getElementById("focusSubject").innerHTML=weakest.name;
+if(weakPercent<40){
+document.getElementById("focusTitle").innerHTML="⚠️ Today's Focus";
+document.getElementById("focusMarks").innerHTML=weakest.marks+"/"+weakest.total+" • Start with this subject to pass";
+}else if(weakPercent<=71){
+document.getElementById("focusTitle").innerHTML="🎯 Next Level";
+document.getElementById("focusMarks").innerHTML=weakest.marks+"/"+weakest.total+" • All subjects passed. Improve this subject to increase your SGPA";
+}else{
+document.getElementById("focusTitle").innerHTML="🏆 Topper Mode";
+document.getElementById("focusMarks").innerHTML="Excellent performance in all subjects. Download your certificate and become a mentor for juniors";
+}
+}
+function login(){
+let s=document.getElementById("suc").value,p=document.getElementById("pass").value;
+document.getElementById("sucErr").innerHTML=s.length!=10?"Enter SUC of Length 10":"";
+document.getElementById("passErr").innerHTML=p.length<4?"Enter Password of Minimum Length 4":"";
+if(s.length==10 && p==s.slice(-4)){
+document.getElementById("loginPage").style.display="none";
+document.getElementById("portal").style.display="block";
+document.getElementById("studentName").innerHTML=student.name;
+document.getElementById("studentInfo").innerHTML=student.group+" • SUC "+s;
+showExam("sem");window.scrollTo(0,0);
+}else if(s.length==10&&p.length>=4)document.getElementById("msg").innerHTML="❌ Wrong Password";
+}
+</script>
+</body></html>
